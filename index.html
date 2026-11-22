@@ -20,9 +20,9 @@
           colors: {
             ink: { DEFAULT: '#15151f', soft: '#3d3d4c', mute: '#6e6e80' },
             brand: {
-              50: '#f3f1ff', 100: '#e8e4ff', 200: '#d2caff', 300: '#b0a1ff',
-              400: '#8d78fe', 500: '#7058f7', 600: '#5b3eea', 700: '#4b2fd0',
-              800: '#3e28a9', 900: '#352586'
+              50: '#FFF1F3', 100: '#FFE4E8', 200: '#FECDD6', 300: '#FDA4B6',
+              400: '#FB718D', 500: '#BE244C', 600: '#9F1239', 700: '#881337',
+              800: '#70112F', 900: '#4C0519'
             }
           },
           boxShadow: {
@@ -46,18 +46,22 @@
     /* Dégradé d'en-tête (visible tant qu'aucune photo n'est ajoutée) */
     .hero-art {
       background:
-      radial-gradient(900px 420px at 12% 8%, #4b2fd0 0%, rgba(75,47,208,0) 62%),
-      radial-gradient(760px 400px at 88% 20%, #0f766e 0%, rgba(15,118,110,0) 60%),
-      radial-gradient(680px 380px at 62% 108%, #9f1239 0%, rgba(159,18,57,0) 58%),
-      linear-gradient(120deg, #1a1633 0%, #14212b 52%, #241726 100%);
+    radial-gradient(
+      ellipse 75% 100% at 75% 0%,
+      rgba(166, 61, 90, 0.65),
+      transparent 75%
+    ),
+    linear-gradient(
+      110deg,
+      #170B11 0%,
+      #3D1024 45%,
+      #70112F 100%
+    );
     }
     .avatar-fallback {
       background: linear-gradient(135deg, #7058f7 0%, #14b8a6 60%, #fbbf24 115%);
     }
-    .dot-grid {
-      background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
+
     /* Bloc à remplir — contour pointillé coloré */
     .fill-slot { border: 2px dashed rgba(112,88,247,.42); background-color: rgba(112,88,247,.05); transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
     .fill-slot:hover { background-color: rgba(112,88,247,.10); border-color: rgba(112,88,247,.70); }
@@ -76,11 +80,7 @@
     }
     .border-brand-200:hover  { background-color: rgba(112,88,247,.10); border-color: rgba(112,88,247,.70); box-shadow: 0 14px 30px -14px rgba(91,62,234,.38); }
     .border-teal-200:hover   { background-color: rgba(20,184,166,.11); border-color: rgba(20,184,166,.75); box-shadow: 0 14px 30px -14px rgba(13,148,136,.38); } 
-    /* Piste de langue / compétence
-       Largeur écrite directement sur l'élément (style="width: …") :
-       aucune dépendance au JavaScript, l'affichage est garanti. */
-    .bar-track { background: rgba(21,21,31,.08); }
-    .bar-fill { transition: opacity .9s ease; }
+
     /* Chronologie */
     .timeline::before {
       content: ""; position: absolute; left: 13px; top: 6px; bottom: 6px; width: 2px;
@@ -95,22 +95,22 @@
   <!-- ══════════════ NAVIGATION ══════════════ -->
   <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <nav id="navShell" class="mt-3 flex items-center justify-between rounded-2xl border border-transparent px-4 py-3 transition-all duration-300 sm:px-5">
+      <nav id="navShell" class="mt-3 flex items-center justify-between rounded-sm border border-transparent px-4 py-3 transition-all duration-300 sm:px-5">
         <a href="#accueil" class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink font-display text-sm font-semibold text-white">SO</span>
+          <span class="grid h-9 w-9 place-items-center rounded-sm bg-ink font-display text-sm font-semibold text-white">SO</span>
           <span class="font-display text-[1.05rem] font-medium tracking-tight">Sabrina&nbsp;Ouellet</span>
         </a>
   
         <ul class="hidden items-center gap-1 text-[0.92rem] font-medium text-ink-soft lg:flex">
-          <li><a class="rounded-lg px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#apropos">À propos</a></li>
-          <li><a class="rounded-lg px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#competences">Projets et réalisations</a></li>
-          <li><a class="rounded-lg px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#parcours">Parcours</a></li>
-          <li><a class="rounded-lg px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#cv">Mon CV</a></li>
-          <li class="ml-1"><a class="rounded-xl bg-ink px-4 py-2.5 font-semibold text-white transition hover:bg-brand-700" href="#contact">Me joindre</a></li>
+          <li><a class="rounded-sm px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#apropos">À propos</a></li>
+          <li><a class="rounded-sm px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#competences">Projets et réalisations</a></li>
+          <li><a class="rounded-sm px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#parcours">Parcours</a></li>
+          <li><a class="rounded-sm px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700" href="#cv">Mon CV</a></li>
+          <li class="ml-1"><a class="rounded-sm bg-ink px-4 py-2.5 font-semibold text-white transition hover:bg-brand-700" href="#contact">Me joindre</a></li>
         </ul>
   
         <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"
-                class="grid h-10 w-10 place-items-center rounded-xl border border-ink/10 bg-white/80 lg:hidden">
+                class="grid h-10 w-10 place-items-center rounded-sm border border-ink/10 bg-white/80 lg:hidden">
           <span class="sr-only">Ouvrir le menu</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -120,12 +120,12 @@
     </div>
   
     <div id="mobileMenu" class="mx-auto hidden max-w-6xl px-4 sm:px-6 lg:hidden">
-      <ul class="mt-2 space-y-1 rounded-2xl border border-ink/10 bg-white/95 p-3 text-[0.95rem] font-medium shadow-soft backdrop-blur">
-        <li><a class="block rounded-xl px-4 py-3 hover:bg-brand-50" href="#apropos">À propos</a></li>
-        <li><a class="block rounded-xl px-4 py-3 hover:bg-brand-50" href="#competences">Mes réalisations</a></li>
-        <li><a class="block rounded-xl px-4 py-3 hover:bg-brand-50" href="#parcours">Parcours</a></li>
-        <li><a class="block rounded-xl px-4 py-3 hover:bg-brand-50" href="#cv">Mon CV</a></li>
-        <li><a class="block rounded-xl bg-ink px-4 py-3 font-semibold text-white" href="#contact">Me joindre</a></li>
+      <ul class="mt-2 space-y-1 rounded-md border border-ink/10 bg-white/95 p-3 text-[0.95rem] font-medium shadow-soft backdrop-blur">
+        <li><a class="block rounded-sm px-4 py-3 hover:bg-brand-50" href="#apropos">À propos</a></li>
+        <li><a class="block rounded-sm px-4 py-3 hover:bg-brand-50" href="#competences">Mes réalisations</a></li>
+        <li><a class="block rounded-sm px-4 py-3 hover:bg-brand-50" href="#parcours">Parcours</a></li>
+        <li><a class="block rounded-sm px-4 py-3 hover:bg-brand-50" href="#cv">Mon CV</a></li>
+        <li><a class="block rounded-sm bg-ink px-4 py-3 font-semibold text-white" href="#contact">Me joindre</a></li>
       </ul>
     </div>
   </header>
@@ -134,30 +134,20 @@
   
     <!-- ══════════════ EN-TÊTE / HÉROS ══════════════ -->
     <section class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="relative mt-20 overflow-hidden rounded-[28px] border border-ink/10 shadow-soft">
+      <div class="relative mt-20 overflow-hidden rounded-sm border border-ink/10 shadow-soft">
   
         <!-- ▪ PHOTO D'EN-TÊTE : donne un src à cette image (ex. src="photo-entete.jpg"). -->
         <div class="hero-art relative h-56 sm:h-72 md:h-80">
           <img src="photo-entete.jpg" alt="" aria-hidden="true"
                class="absolute inset-0 h-full w-full object-cover"
                onerror="this.style.display='none'">
-          <div class="dot-grid absolute inset-0 opacity-40 mix-blend-multiply"></div>
-  
-          <svg class="absolute -right-10 top-6 h-52 w-52 text-white/45" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.4"/>
-            <circle cx="100" cy="100" r="62" stroke="currentColor" stroke-width="1.4"/>
-            <circle cx="100" cy="100" r="36" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-          <svg class="absolute bottom-4 left-1/2 hidden h-24 w-[420px] -translate-x-1/2 text-white/50 md:block" viewBox="0 0 420 80" fill="none" aria-hidden="true">
-            <path d="M0 62 C70 62 90 8 160 8 C230 8 250 62 320 62 C370 62 400 40 420 20" stroke="currentColor" stroke-width="1.6"/>
-          </svg>
         </div>
   
         <!-- ▪ PHOTO PERSONNELLE : ajoute src="photo-profil.jpg" (initiales « SO » en repli). -->
         <div class="relative px-5 pb-8 sm:px-9 sm:pb-10">
           <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div class="md:pl-1">
-              <div class="-mt-14 mb-5 h-28 w-28 shrink-0 overflow-hidden rounded-2xl ring-4 ring-white sm:-mt-16 sm:h-32 sm:w-32">
+              <div class="-mt-24 mb-6 h-40 w-40 shrink-0 overflow-hidden rounded-sm ring-2 ring-white sm:-mt-28 sm:h-52 sm:w-52">
                 <div class="relative h-full w-full">
                   <div class="avatar-fallback absolute inset-0 grid place-items-center">
                     <span class="font-display text-4xl font-medium text-white/95">SO</span>
@@ -172,9 +162,6 @@
                 </div>
               </div>
   
-              <p class="mb-2 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brand-700">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span> Québec, Canada
-              </p>
               <h1 class="font-display text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl md:text-[3.4rem]">
                 Sabrina&nbsp;Ouellet
               </h1>
@@ -184,51 +171,34 @@
                 Université Laval.
               </p>
             </div>
-  
-            <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
-              <a href="mailto:sab.ouellet985@gmail.com"
-                 class="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-                Me joindre
-              </a>
-              <a href="https://www.linkedin.com/in/sabrina-ouellet-0143663aa" target="_blank" rel="noopener"
-                 class="inline-flex items-center gap-2 rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm font-semibold transition hover:border-brand-300 hover:text-brand-700">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 6.5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.3 20V8.94h3.3V20H3.3Zm5.6 0V8.94h3.16v1.5h.05c.44-.83 1.5-1.7 3.1-1.7 3.32 0 3.93 2.06 3.93 4.75V20h-3.3v-5.6c0-1.34-.02-3.06-1.87-3.06-1.88 0-2.17 1.46-2.17 2.96V20H8.9Z"/></svg>
-                LinkedIn
-              </a>
-              <a href="https://github.com/SabrinaOuellet" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm font-semibold transition hover:border-brand-300 hover:text-brand-700">
-                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18A11 11 0 0 1 12 5.8c.98 0 1.96.13 2.88.39 2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-                 </svg>
-                  GitHub
-              </a>
-            </div>
           </div>
   
-          <div class="mt-8 grid gap-3 border-t border-ink/8 pt-7 sm:grid-cols-3">
-            <div class="rounded-2xl border border-brand-300 bg-brand-50/70 px-4 py-3.5">
-              <p class="text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-brand-700">Programme</p>
-              <p class="mt-1 text-[0.95rem] font-medium">Maîtrise en études internationales</p>
-            </div>
-            <div class="rounded-2xl border border-teal-300 bg-teal-50/70 px-4 py-3.5">
-              <p class="text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-teal-700">Spécialité</p>
-              <p class="mt-1 text-[0.95rem] font-medium">Sécurité internationale</p>
-            </div>
-            <div class="rounded-2xl border border-rose-300 bg-rose-50/70 px-4 py-3.5">
-              <p class="text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-rose-700">Institution</p>
-              <p class="mt-1 text-[0.95rem] font-medium">Université Laval · ÉSEI</p>
-            </div>
+          <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+            <a href="mailto:sab.ouellet985@gmail.com"
+               class="inline-flex items-center gap-2 rounded-sm bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              Me joindre
+            </a>
+            <a href="https://www.linkedin.com/in/sabrina-ouellet-0143663aa" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-sm border border-brand-600 bg-white px-4 py-3 text-sm font-semibold text-brand-600 transition hover:border-brand-300 hover:text-brand-600">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 6.5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.3 20V8.94h3.3V20H3.3Zm5.6 0V8.94h3.16v1.5h.05c.44-.83 1.5-1.7 3.1-1.7 3.32 0 3.93 2.06 3.93 4.75V20h-3.3v-5.6c0-1.34-.02-3.06-1.87-3.06-1.88 0-2.17 1.46-2.17 2.96V20H8.9Z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/SabrinaOuellet" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-sm border border-brand-600 bg-white px-4 py-3 text-sm font-semibold text-brand-600 transition hover:border-brand-300 hover:text-brand-600">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+               <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18A11 11 0 0 1 12 5.8c.98 0 1.96.13 2.88.39 2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+               </svg>
+                GitHub
+            </a>
           </div>
-        </div>
-      </div>
     </section>
-  
+
     <!-- ══════════════ À PROPOS ══════════════ -->
     <section id="apropos" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-      <div class="reveal mx-auto max-w-3xl">
+      <div class="reveal mx-auto max-w-4xl">
         <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.4rem]">À propos</h2>
-        <div class="mt-7 rounded-3xl border border-brand-200 bg-brand-50/50 p-7 sm:p-9">
+        <div class="mt-7">
           <div class="space-y-4 text-[0.95rem] leading-relaxed text-ink-soft">
           <p> Mon intérêt pour l’histoire et ma curiosité pour les cultures m’ont d’abord dirigée vers des études en archéologie. 
             Pendant cette période j’ai pu réaliser l’importance d’être ouverte aux autres cultures, et ce, au-delà du patrimoine historique. 
@@ -242,42 +212,36 @@
         </div>
       </div>
     </section>
-  
-    <!-- ══════════════ MES RÉALISATIONS/PROJETS? ══════════════ -->
-    <section id="competences" class="border-y border-ink/8 bg-gradient-to-b from-brand-50/40 via-white to-teal-50/40">
+
+
+
+    <!-- ══════════════ PROJETS ET RÉALISATIONS ══════════════ -->
+    <section id="competences" class="border-y border-ink/8 bg-white">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <div class="reveal max-w-2xl">
           <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.4rem]">
             Projets et réalisations
           </h2>
         </div>
-  
-        <div class="mt-12 grid gap-5 sm:grid-cols-2">
-          <article class="reveal rounded-3xl border border-ink/10 bg-white p-6 transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
-            <span class="flex items-center justify-between gap-3">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
-                  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
-                  <path d="m21 3 1 11h-2"/>
-                  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-                  <path d="M3 4h8"/>
-                </svg>
-              </span>
-              <span class="rounded-full bg-brand-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-brand-700">
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+
+          <!-- ══ Projet 1 : Simulation diplomatique ══ -->
+          <article class="reveal rounded-md border border-brand-200 bg-brand-50/40 p-6 transition-colors duration-300 hover:border-brand-400 hover:bg-brand-50/70 sm:p-8">
+            <div>
+              <span class="inline-block rounded-sm bg-brand-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-brand-700">
                 Simulation diplomatique
               </span>
-            </span>
-            <div class="fill-slot slot-brand mt-5 rounded-2xl px-5 py-6">
-              <h3 class="font-display text-[1.1rem] font-medium leading-snug">
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-[1.15rem] font-medium leading-snug">
                 Simulation d'une conférence de paix sur le Liban
               </h3>
-              <p class="mt-2 flex items-center gap-1.5 text-[0.85rem] font-medium text-ink-mute">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>
+              <p class="mt-3 text-[0.85rem] font-medium text-ink-mute">
                 ÉSEI, Université Laval · mai 2026
               </p>
-              <p class="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
-                <span class="font-semibold text-ink">Rôle incarné :</span> Chef d'état-major des armées d'Israël au sein de la délégation israélienne.
+              <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
+                <span class="font-semibold text-ink">Rôle incarné :</span>
+                Chef d'état-major des armées d'Israël au sein de la délégation israélienne.
               </p>
               <p class="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
                 Participation à une simulation de négociations multilatérales sur le conflit au Liban, comprenant la rédaction de positions, la défense d'intérêts stratégiques et la représentation du mandat militaire lors des séances de négociation.
@@ -285,165 +249,207 @@
             </div>
           </article>
 
-          <article class="reveal rounded-3xl border border-ink/10 bg-white p-6 transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-[0_28px_70px_-24px_rgba(13,148,136,0.32)]">
-            <span class="flex items-center justify-between gap-3">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-600">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
-                  <path d="M7 15v2"/>
-                  <path d="M11 12v5"/>
-                  <path d="M15 9v8"/>
-                  <circle cx="18.5" cy="9.5" r="2.5"/>
-                  <path d="m21 12 2 2"/>
-                </svg>
-              </span>
-              <span class="rounded-full bg-teal-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-teal-700">
+          <!-- ══ Projet 2 : Formation méthodologique ══ -->
+          <article class="reveal rounded-md border border-teal-200 bg-teal-50/40 p-6 transition-colors duration-300 hover:border-teal-400 hover:bg-teal-50/70 sm:p-8">
+            <div>
+              <span class="inline-block rounded-sm bg-teal-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-teal-700">
                 Méthodologie de recherche
               </span>
-            </span>
-            <div class="fill-slot slot-teal mt-5 rounded-2xl px-5 py-6">
-              <h3 class="font-display text-[1.1rem] font-medium leading-snug">
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-[1.15rem] font-medium leading-snug">
                 École interdisciplinaire outils &amp; méthodes (EIOM) — parcours « Le cas : méthodes et inférence »
               </h3>
-              <p class="mt-2 flex items-center gap-1.5 text-[0.85rem] font-medium text-ink-mute">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>
+              <p class="mt-3 text-[0.85rem] font-medium text-ink-mute">
                 ÉSEI, Université Laval · août 2026
               </p>
-              <p class="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
+              <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
                 Participation à une formation intensive de cinq jours, en collaboration avec la Chaire Roméo Dallaire sur les conflits civils et la paix durable, portant sur les méthodes de recherche par études de cas : sélection et comparaison de cas, analyse processuelle, documentation de terrain et inférence causale.
               </p>
             </div>
           </article>
-        </div>
-  
-        <!-- ══ LANGUES + MES COMPÉTENCES ══ -->
-        <div class="reveal mt-14 grid gap-10 rounded-3xl border border-ink/10 bg-white p-7 shadow-soft sm:p-9 lg:grid-cols-2">
-  
-          <!-- Langues -->
-          <div>
-            <h3 class="font-display text-xl font-medium">Langues</h3>
-            <div class="mt-6 space-y-5" data-bars>
-              <div>
-                <div class="mb-2 flex items-baseline justify-between text-[0.92rem]">
-                  <span class="font-semibold">Français</span><span class="text-ink-mute">Langue de travail</span>
-                </div>
-                <div class="h-2 w-full overflow-hidden rounded-full bar-track"><div class="bar-fill h-full rounded-full bg-brand-500" style="--w:100%"></div></div>
-              </div>
-              <div>
-                <div class="mb-2 flex items-baseline justify-between text-[0.92rem]">
-                  <span class="font-semibold">Anglais</span><span class="text-ink-mute">Avancé</span>
-                </div>
-                <div class="h-2 w-full overflow-hidden rounded-full bar-track"><div class="bar-fill h-full rounded-full bg-teal-500" style="--w:90%"></div></div>
-              </div>
-              <div>
-                <div class="mb-2 flex items-baseline justify-between text-[0.92rem]">
-                  <span class="font-semibold">Mandarin</span><span class="text-ink-mute">Connaissances de base</span>
-                </div>
-                <div class="h-2 w-full overflow-hidden rounded-full bar-track"><div class="bar-fill h-full rounded-full bg-rose-400" style="--w:35%"></div></div>
-              </div>
-              <div>
-                <div class="mb-2 flex items-baseline justify-between text-[0.92rem]">
-                  <span class="font-semibold">Espagnol</span><span class="text-ink-mute">Connaissances de base</span>
-                </div>
-                <div class="h-2 w-full overflow-hidden rounded-full bar-track"><div class="bar-fill h-full rounded-full bg-amber-400" style="--w:30%"></div></div>
-              </div>
-              <!-- À PERSONNALISER : --w va de 0% à 100% ; couleur : bg-brand-500, bg-teal-500,
-                   bg-amber-400, bg-rose-400, bg-sky-500, bg-violet-500… -->
+
+          <!-- ══ Projet 3 : Capsule d'analyse critique ══ -->
+          <article class="reveal rounded-md border border-purple-200 bg-purple-50/40 p-6 transition-colors duration-300 hover:border-purple-400 hover:bg-purple-50/70 sm:p-8">
+            <div>
+              <span class="inline-block rounded-sm bg-purple-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-purple-700">
+                Analyse critique
+              </span>
             </div>
-          </div>
-  
-          <!-- Mes compétences/Savoir-être -->
-          <div>
-            <h3 class="font-display text-xl font-medium">Savoir-être</h3>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              <span class="rounded-full border border-brand-300 bg-brand-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-brand-700">Esprit d'analyse</span>
-              <span class="rounded-full border border-teal-300 bg-teal-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-teal-700">Esprit de synthèse</span>
-              <span class="rounded-full border border-rose-300 bg-rose-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-rose-700">Esprit critique</span>
-              <span class="rounded-full border border-amber-300 bg-amber-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-amber-600">Curiosité intellectuelle</span>
-              <span class="rounded-full border border-sky-300 bg-sky-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-sky-700">Ouverture d'esprit</span>
-              <span class="rounded-full border border-violet-300 bg-violet-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-violet-700">Écoute active</span>
-              <span class="rounded-full border border-teal-300 bg-teal-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-teal-700">Travail d'équipe</span>
-              <span class="rounded-full border border-rose-300 bg-rose-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-rose-700">Capacité d'adaptation</span>
-              <span class="rounded-full border border-amber-300 bg-amber-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-amber-600">Proactivité</span>
-              <span class="rounded-full border border-sky-300 bg-sky-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-sky-700">Rigueur</span>
-              <span class="rounded-full border border-violet-300 bg-violet-50/70 px-3.5 py-1.5 text-[0.88rem] font-medium text-violet-700">Autonomie</span>
+            <div class="mt-6">
+              <h3 class="font-display text-[1.15rem] font-medium leading-snug">
+                Analyse critique : NOM DE VOTRE OUTIL
+              </h3>
+              <p class="mt-3 text-[0.85rem] font-medium text-ink-mute">
+                Université Laval · décembre 2026
+              </p>
+
+              <!-- Image cliquable -->
+              <a href="LIEN-VERS-VOTRE-CAPSULE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 block overflow-hidden rounded-md">
+                <img src="capsule/capsule.png"
+                    alt="Aperçu de ma capsule d'analyse critique"
+                    class="w-full border border-purple-200 object-cover">
+              </a>
+              <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
+                Capsule scientifique de cinq minutes réalisée
+                dans le cadre du cours POL-6078, présentant
+                une analyse critique d'un outil numérique.
+              </p>
+              <a href="LIEN-VERS-VOTRE-CAPSULE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-block border-b border-purple-700 pb-1 text-sm font-semibold text-purple-700 transition-colors hover:text-purple-900">
+                Voir la capsule
+              </a>
             </div>
-          </div>
+          </article>
+
+          <!-- ══ Projet 4 : Projet de session ══ -->
+          <article class="reveal rounded-md border border-amber-200 bg-amber-50/40 p-6 transition-colors duration-300 hover:border-amber-400 hover:bg-amber-50/70 sm:p-8">
+            <div>
+              <span class="inline-block rounded-sm bg-amber-100 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-amber-800">
+                Projet universitaire
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-[1.15rem] font-medium leading-snug">
+                Projet de session
+              </h3>
+              <p class="mt-3 text-[0.85rem] font-medium text-ink-mute">
+                Université Laval · décembre 2026
+              </p>
+
+              <!-- Image cliquable -->
+              <a href="projet_session/projet.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 block overflow-hidden rounded-md">
+                <img src="projet_session/projet.png"
+                    alt="Aperçu de mon projet de session"
+                    class="w-full border border-amber-200 object-cover">
+              </a>
+              <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
+                Projet de session réalisé dans le cadre du
+                cours POL-6078. Cliquez sur l'image ou sur
+                le lien ci-dessous pour explorer le projet.
+              </p>
+              <a href="projet_session/projet.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-block border-b border-amber-700 pb-1 text-sm font-semibold text-amber-800 transition-colors hover:text-amber-950">
+                Voir le projet complet
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
-  
-  <!-- ══════════════ PARCOURS ══════════════ -->
-  <section id="parcours" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-    <div class="reveal max-w-2xl">
-      <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.4rem]">
-        Parcours académique et professionnel
-      </h2>
-    </div>
 
-    <!-- ▪ Pour ajouter une étape, duplique un bloc <li> entier ci-dessous. -->
-    <ol class="timeline relative mt-12 space-y-8 pl-10 md:pl-12">
-      <!-- Entrée remplie -->
-      <li class="reveal relative">
-        <span class="absolute -left-[34px] top-1.5 grid h-7 w-7 place-items-center rounded-full bg-brand-500 ring-4 ring-brand-100 md:-left-[38px]">
-          <span class="h-2 w-2 rounded-full bg-white"></span>
-        </span>
-        <div class="rounded-3xl border border-brand-200 bg-brand-50/50 p-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="rounded-full bg-brand-600 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">Académique</span>
-            <span class="text-[0.85rem] font-semibold text-brand-700">2026 — aujourd'hui</span>
-          </div>
-          <h3 class="mt-3 font-display text-xl font-medium">Maîtrise professionnelle en études internationales — sécurité internationale</h3>
-          <p class="mt-1 text-[0.95rem] font-medium text-ink-soft">Université Laval · École supérieure d'études internationales · Faculté des sciences sociales, Québec</p>
-        </div>
-      </li>
 
-      <!-- Case à remplir 1 -->
-      <li class="reveal relative">
-        <span class="absolute -left-[34px] top-1.5 grid h-7 w-7 place-items-center rounded-full bg-teal-500 ring-4 ring-teal-100 md:-left-[38px]">
-          <span class="h-2 w-2 rounded-full bg-white"></span>
-        </span>
-        <div class="rounded-3xl border border-teal-200 bg-teal-50/50 p-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="rounded-full bg-teal-500 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">Académique</span>
-            <span class="text-[0.85rem] font-semibold text-teal-700">2026 - aujourd'hui</span>
-          </div>
-          <h3 class="mt-3 font-display text-xl font-medium">Microprogramme de 2e cycle en affaires diplomatiques et stratégiques</h3>
-          <p class="mt-1 text-[0.95rem] font-medium text-ink-soft">Université Laval · École supérieure d'études internationales · Faculté des sciences sociales, Québec</p>
-        </div>
-      </li>
+          <!-- ══════════════ LANGUES ══════════════ -->
+          <section id="langues" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <div class="reveal mx-auto max-w-3xl">
+              <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.4rem]">
+                Langues
+              </h2>
+              <div class="mt-8">
 
-      <!-- Case à remplir 2 -->
-      <li class="reveal relative">
-        <span class="absolute -left-[34px] top-1.5 grid h-7 w-7 place-items-center rounded-full bg-rose-400 ring-4 ring-rose-100 md:-left-[38px]">
-          <span class="h-2 w-2 rounded-full bg-white"></span>
-        </span>
-        <div class="fill-slot slot-rose rounded-3xl p-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="rounded-full border border-rose-300 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-rose-700">Académique</span>
-            <span class="text-[0.85rem] font-semibold text-ink/55">2023 - 2025</span>
-          </div>
-          <h3 class="mt-3 font-display text-xl font-medium text-ink/65">Baccalauréat intégré en études internationales et langues modernes</h3>
-          <p class="mt-1 text-[0.95rem] font-medium text-ink/65">Université Laval · Faculté des lettres et des sciences humaines, Québec</p>
-        </div>
-      </li>
+                <!-- Français -->
+                <div class="flex items-center justify-between gap-4 border-b border-brand-300 py-4">
+                  <span class="font-medium text-ink">Français</span>
+                  <span class="text-sm text-ink-mute">Langue de travail</span>
+                </div>
 
-      <!-- Case à remplir 3 -->
-      <li class="reveal relative">
-        <span class="absolute -left-[34px] top-1.5 grid h-7 w-7 place-items-center rounded-full bg-amber-400 ring-4 ring-amber-100 md:-left-[38px]">
-          <span class="h-2 w-2 rounded-full bg-white"></span>
-        </span>
-        <div class="fill-slot slot-amber rounded-3xl p-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="rounded-full border border-amber-300 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-amber-700">Académique</span>
-            <span class="text-[0.85rem] font-semibold text-ink/55">2017 - 2020</span>
-          </div>
-          <h3 class="mt-3 font-display text-xl font-medium text-ink/55">Baccalauréat en archéologie</h3>
-          <p class="mt-1 text-[0.95rem] font-medium text-ink/55">Université Laval · Faculté des lettres et des sciences humaines, Québec</p>
-        </div>
-      </li>
-    </ol>
-  </section>
+                <!-- Anglais -->
+                <div class="flex items-center justify-between gap-4 border-b border-brand-300 py-4">
+                  <span class="font-medium text-ink">Anglais</span>
+                  <span class="text-sm text-ink-mute">Avancé</span>
+                </div>
+
+                <!-- Mandarin -->
+                <div class="flex items-center justify-between gap-4 border-b border-brand-300 py-4">
+                  <span class="font-medium text-ink">Mandarin</span>
+                  <span class="text-sm text-ink-mute">Notions de base</span>
+                </div>
+
+                <!-- Espagnol -->
+                <div class="flex items-center justify-between gap-4 py-4">
+                  <span class="font-medium text-ink">Espagnol</span>
+                  <span class="text-sm text-ink-mute">Notions de base</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ PARCOURS ══════════════ -->
+          <section id="parcours" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+            <div class="reveal max-w-2xl">
+              <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.4rem]">
+                Parcours académique et professionnel
+              </h2>
+            </div>
+            <ol class="relative mt-12 ml-3 border-l-2 border-ink/10">
+
+              <!-- Maîtrise -->
+              <li class="reveal relative ml-7 pb-10">
+                <span class="absolute -left-[36px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-brand-500"></span>
+                <p class="text-sm font-semibold text-brand-600">
+                  2026 — aujourd'hui
+                </p>
+                <h3 class="mt-2 font-display text-xl font-medium leading-snug text-ink">
+                  Maîtrise professionnelle en études internationales — sécurité internationale
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
+                  Université Laval · École supérieure d'études internationales · Faculté des sciences sociales, Québec
+                </p>
+              </li>
+
+              <!-- Microprogramme -->
+              <li class="reveal relative ml-7 pb-10">
+                <span class="absolute -left-[36px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-teal-600"></span>
+                <p class="text-sm font-semibold text-teal-700">
+                  2026 — aujourd'hui
+                </p>
+                <h3 class="mt-2 font-display text-xl font-medium leading-snug text-ink">
+                  Microprogramme de 2e cycle en affaires diplomatiques et stratégiques
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
+                  Université Laval · École supérieure d'études internationales · Faculté des sciences sociales, Québec
+                </p>
+              </li>
+
+              <!-- Baccalauréat en études internationales et langues modernes -->
+              <li class="reveal relative ml-7 pb-10">
+                <span class="absolute -left-[36px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-purple-600"></span>
+                <p class="text-sm font-semibold text-purple-700">
+                  2023 — 2025
+                </p>
+                <h3 class="mt-2 font-display text-xl font-medium leading-snug text-ink">
+                  Baccalauréat intégré en études internationales et langues modernes
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
+                  Université Laval · Faculté des lettres et des sciences humaines, Québec
+                </p>
+              </li>
+
+              <!-- Baccalauréat en archéologie -->
+              <li class="reveal relative ml-7">
+                <span class="absolute -left-[36px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-amber-600"></span>
+                <p class="text-sm font-semibold text-amber-700">
+                  2017 — 2020
+                </p>
+                <h3 class="mt-2 font-display text-xl font-medium leading-snug text-ink">
+                  Baccalauréat en archéologie
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
+                  Université Laval · Faculté des lettres et des sciences humaines, Québec
+                </p>
+              </li>
+            </ol>
+          </section>
   
     <!-- ══════════════ MON CV ══════════════ -->
     <section id="cv" class="border-y border-ink/8 bg-ink text-white">
@@ -454,35 +460,25 @@
               Mon curriculum vitæ
             </h2>
             <p class="mt-4 max-w-lg text-[1.02rem] leading-relaxed text-white/70">
-              Version complète et à jour de mon parcours : formation, expériences, compétences
-              linguistiques et méthodologiques, implications.
+              Vous pouvez consulter mon curriculum vitæ pour en savoir davantage sur mon parcours universitaire, mes expériences et mes compétences.
             </p>
   
             <div class="mt-8 flex flex-wrap items-center gap-3">
               <a href="cv-sabrina-ouellet.pdf" target="_blank" rel="noopener"
-                 class="inline-flex items-center gap-2.5 rounded-xl bg-brand-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-400">
+                 class="inline-flex items-center gap-2.5 rounded-sm bg-brand-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-400">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
                 Télécharger mon CV (PDF)
               </a>
-              <a href="mailto:sab.ouellet985@gmail.com"
-                 class="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
-                Demander par courriel
-              </a>
             </div>
-  
-            <p class="mt-5 text-[0.88rem] leading-relaxed text-white/50">
-              Le bouton pointe vers <code class="rounded bg-white/10 px-1.5 py-0.5 text-white/80">cv-sabrina-ouellet.pdf</code>.<br>
-              Ajoute le fichier dans le même dossier que la page pour activer le téléchargement.
-            </p>
           </div>
   
           <!-- ▪ APERÇU DU CV — PDF intégré + image de secours (cv-apercu.jpg) -->
-          <div class="reveal rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/12 sm:p-7">
+          <div class="reveal rounded-md bg-white/[0.06] p-6 ring-1 ring-white/12 sm:p-7">
             <object data="cv-sabrina-ouellet.pdf" type="application/pdf"
-                    class="block h-[420px] w-full overflow-hidden rounded-2xl bg-white/5 sm:h-[540px]">
-              <div class="grid h-full w-full place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-white/20 p-4 text-center">
+                    class="block h-[420px] w-full overflow-hidden rounded-md bg-white/5 sm:h-[540px]">
+              <div class="grid h-full w-full place-items-center overflow-hidden rounded-md p-4 text-center">
                 <img src="cv-apercu.jpg" alt="Aperçu de mon CV"
-                     class="max-h-full w-full rounded-xl object-contain"
+                     class="max-h-full w-full rounded-sm object-contain"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <p style="display:none" class="text-[0.88rem] italic leading-relaxed text-white/40">
                   [Image d'aperçu de mon CV — ajoute le fichier <code>cv-apercu.jpg</code> à côté de la page.
@@ -495,94 +491,136 @@
       </div>
     </section>
   
-    <!-- ══════════════ CONTACT ══════════════ -->
+    <!-- ══════════════ ME JOINDRE ══════════════ -->
     <section id="contact" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-      <div class="reveal overflow-hidden rounded-[28px] border border-ink/10 shadow-soft">
-        <div class="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-          <div class="hero-art relative p-8 sm:p-11">
-            <div class="dot-grid absolute inset-0 opacity-40 mix-blend-multiply"></div>
-            <div class="relative">
-              <h2 class="font-display text-3xl font-medium leading-tight tracking-tight text-white sm:text-[2.5rem]">
-                Me joindre
-              </h2>
-  
-              <div class="mt-8 space-y-3">
-                <a href="mailto:sab.ouellet985@gmail.com"
-                   class="group flex items-center gap-4 rounded-2xl bg-white/85 px-5 py-4 ring-1 ring-ink/8 backdrop-blur transition hover:bg-white hover:ring-brand-300">
-                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">Courriel</span>
-                    <span class="block truncate text-[0.98rem] font-semibold text-ink group-hover:text-brand-700">sab.ouellet985@gmail.com</span>
-                  </span>
-                </a>
-  
-                <a href="https://www.linkedin.com/in/sabrina-ouellet-0143663aa" target="_blank" rel="noopener"
-                   class="group flex items-center gap-4 rounded-2xl bg-white/85 px-5 py-4 ring-1 ring-ink/8 backdrop-blur transition hover:bg-white hover:ring-brand-300">
-                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-600 text-white">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 6.5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.3 20V8.94h3.3V20H3.3Zm5.6 0V8.94h3.16v1.5h.05c.44-.83 1.5-1.7 3.1-1.7 3.32 0 3.93 2.06 3.93 4.75V20h-3.3v-5.6c0-1.34-.02-3.06-1.87-3.06-1.88 0-2.17 1.46-2.17 2.96V20H8.9Z"/></svg>
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">LinkedIn</span>
-                    <span class="block truncate text-[0.98rem] font-semibold text-ink group-hover:text-brand-700">Sabrina Ouellet — Université Laval</span>
-                  </span>
-                </a>
+      <div class="reveal overflow-hidden rounded-sm border border-ink/10">
+        <div class="grid lg:grid-cols-2">
 
-                <a href="https://github.com/SabrinaOuellet" target="_blank" rel="noopener noreferrer"
-                  class="group flex items-center gap-4 rounded-2xl bg-white/85 px-5 py-4 ring-1 ring-ink/8 backdrop-blur transition hover:bg-white hover:ring-brand-300">
-                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink text-white">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18A11 11 0 0 1 12 5.8c.98 0 1.96.13 2.88.39 2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-                 </svg>
-                </span>
-                <span class="min-w-0">
-                <span class="block text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">GitHub</span>
-                <span class="block truncate text-[0.98rem] font-semibold text-ink group-hover:text-brand-700">
-                Mes projets et dépôts
-               </span>
-              </span>
-              </a>
+          <!-- ══ COORDONNÉES ══ -->
+          <div class="bg-[#3D1024] p-8 text-white sm:p-11">
+            <h2 class="font-display text-3xl font-medium tracking-tight sm:text-[2.5rem]">
+              Me joindre
+            </h2>
+            <p class="mt-5 max-w-md text-[0.95rem] leading-relaxed text-white/75">
+              Pour toute question ou possibilité de collaboration,
+              n'hésitez pas à me contacter.
+            </p>
+            <div class="mt-10 space-y-6">
+
+              <!-- Courriel -->
+              <div class="border-b border-white/20 pb-5">
+                <p class="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white/60">
+                  Courriel
+                </p>
+                <a href="mailto:sab.ouellet985@gmail.com"
+                  class="break-all text-[0.95rem] font-medium text-white underline-offset-4 hover:underline">
+                  sab.ouellet985@gmail.com
+                </a>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="border-b border-white/20 pb-5">
+                <p class="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white/60">
+                  LinkedIn
+                </p>
+                <a href="https://www.linkedin.com/in/sabrina-ouellet-0143663aa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[0.95rem] font-medium text-white underline-offset-4 hover:underline">
+                  Mon profil professionnel
+                </a>
+              </div>
+
+              <!-- GitHub -->
+              <div>
+                <p class="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white/60">
+                  GitHub
+                </p>
+                <a href="https://github.com/SabrinaOuellet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[0.95rem] font-medium text-white underline-offset-4 hover:underline">
+                  Mes projets et dépôts
+                </a>
               </div>
             </div>
           </div>
-  
+
+          <!-- ══ FORMULAIRE ══ -->
           <div class="bg-white p-8 sm:p-11">
-            <h3 class="font-display text-xl font-medium">M'envoyer un message</h3>
-  
-            <form id="contactForm" class="mt-8 space-y-4" novalidate>
+            <h3 class="font-display text-xl font-medium">
+              M'envoyer un message
+            </h3>
+            <form id="contactForm" class="mt-8 space-y-5" novalidate>
+
+              <!-- Nom -->
               <div>
-                <label for="nom" class="mb-1.5 block text-[0.85rem] font-semibold">Nom</label>
-                <input id="nom" name="nom" type="text" required autocomplete="name"
-                       class="w-full rounded-xl border border-ink/15 bg-brand-50/30 px-4 py-3 text-[0.95rem] outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
-                       placeholder="Votre nom">
+                <label for="nom"
+                      class="mb-2 block text-[0.85rem] font-semibold">
+                  Nom
+                </label>
+                <input id="nom"
+                      name="nom"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Votre nom"
+                      class="w-full rounded-sm border border-ink/15 bg-white px-4 py-3 text-[0.95rem] outline-none focus:border-brand-600">
               </div>
+
+              <!-- Courriel -->
               <div>
-                <label for="courriel" class="mb-1.5 block text-[0.85rem] font-semibold">Courriel</label>
-                <input id="courriel" name="courriel" type="email" required autocomplete="email"
-                       class="w-full rounded-xl border border-ink/15 bg-brand-50/30 px-4 py-3 text-[0.95rem] outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
-                       placeholder="votre@courriel.com">
+                <label for="courriel"
+                      class="mb-2 block text-[0.85rem] font-semibold">
+                  Courriel
+                </label>
+                <input id="courriel"
+                      name="courriel"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="votre@courriel.com"
+                      class="w-full rounded-sm border border-ink/15 bg-white px-4 py-3 text-[0.95rem] outline-none focus:border-brand-600">
               </div>
+
+              <!-- Sujet -->
               <div>
-                <label for="sujet" class="mb-1.5 block text-[0.85rem] font-semibold">Sujet</label>
-                <input id="sujet" name="sujet" type="text"
-                       class="w-full rounded-xl border border-ink/15 bg-brand-50/30 px-4 py-3 text-[0.95rem] outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
-                       placeholder="Stage, collaboration, question…">
+                <label for="sujet"
+                      class="mb-2 block text-[0.85rem] font-semibold">
+                  Sujet
+                </label>
+                <input id="sujet"
+                      name="sujet"
+                      type="text"
+                      placeholder="Stage, collaboration, question…"
+                      class="w-full rounded-sm border border-ink/15 bg-white px-4 py-3 text-[0.95rem] outline-none focus:border-brand-600">
               </div>
+
+              <!-- Message -->
               <div>
-                <label for="message" class="mb-1.5 block text-[0.85rem] font-semibold">Message</label>
-                <textarea id="message" name="message" rows="4" required
-                          class="w-full resize-none rounded-xl border border-ink/15 bg-brand-50/30 px-4 py-3 text-[0.95rem] outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
-                          placeholder="Votre message…"></textarea>
+                <label for="message"
+                      class="mb-2 block text-[0.85rem] font-semibold">
+                  Message
+                </label>
+                <textarea id="message"
+                          name="message"
+                          rows="4"
+                          required
+                          placeholder="Votre message…"
+                          class="w-full resize-none rounded-sm border border-ink/15 bg-white px-4 py-3 text-[0.95rem] outline-none focus:border-brand-600"></textarea>
               </div>
+
+              <!-- Bouton -->
               <button type="submit"
-                      class="w-full rounded-xl bg-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-700">
+                      class="w-full rounded-sm bg-brand-700 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800">
                 Préparer le courriel
               </button>
-              <p class="mt-2 text-center text-[0.82rem] leading-relaxed text-ink-mute">
+              <p class="text-center text-[0.82rem] leading-relaxed text-ink-mute">
                 Votre application de messagerie s'ouvrira pour finaliser l'envoi.
-                </p>
-              <p id="formStatus" class="hidden rounded-xl bg-teal-50 px-4 py-3 text-[0.88rem] font-medium text-teal-700"></p>
+              </p>
+              <p id="formStatus"
+                class="hidden rounded-sm bg-teal-50 px-4 py-3 text-[0.88rem] font-medium text-teal-700">
+              </p>
             </form>
           </div>
         </div>
@@ -594,7 +632,7 @@
   <footer class="border-t border-ink/8 bg-white">
     <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
       <div class="flex items-center gap-3">
-        <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink font-display text-sm font-semibold text-white">SO</span>
+        <span class="grid h-9 w-9 place-items-center rounded-sm bg-ink font-display text-sm font-semibold text-white">SO</span>
         <div>
           <p class="font-display text-[1rem] font-medium">Sabrina Ouellet</p>
           <p class="text-[0.85rem] text-ink-mute">Études internationales · Sécurité internationale · Québec</p>
@@ -683,7 +721,7 @@
       const message = form.message.value.trim();
   
       if (!nom || !courriel || !message) {
-        status.className = 'rounded-xl bg-amber-50 px-4 py-3 text-[0.88rem] font-medium text-amber-700';
+        status.className = 'rounded-sm bg-amber-50 px-4 py-3 text-[0.88rem] font-medium text-amber-700';
         status.textContent = 'Merci de remplir au moins le nom, le courriel et le message.';
         status.classList.remove('hidden');
         return;
@@ -692,7 +730,7 @@
       const corps = `Bonjour Sabrina,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0A— ${encodeURIComponent(nom)}%0D%0A${encodeURIComponent(courriel)}`;
       window.location.href = `mailto:sab.ouellet985@gmail.com?subject=${encodeURIComponent(sujet)}&body=${corps}`;
   
-      status.className = 'rounded-xl bg-teal-50 px-4 py-3 text-[0.88rem] font-medium text-teal-700';
+      status.className = 'rounded-sm bg-teal-50 px-4 py-3 text-[0.88rem] font-medium text-teal-700';
       status.textContent = 'Ton application de messagerie devrait s\'ouvrir avec le message pré-rempli. Sinon, écris à sab.ouellet985@gmail.com.';
       status.classList.remove('hidden');
     });
