@@ -278,7 +278,7 @@
             </div>
             <div class="mt-6">
               <h3 class="font-display text-[1.15rem] font-medium leading-snug">
-                Analyse critique : NOM DE VOTRE OUTIL
+                Analyse critique : noScribe
               </h3>
               <p class="mt-3 text-[0.85rem] font-medium text-ink-mute">
                 Université Laval · décembre 2026
@@ -288,10 +288,10 @@
               <a href="LIEN-VERS-VOTRE-CAPSULE"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 block overflow-hidden rounded-md">
+                class="mt-5 block overflow-hidden rounded-md border border-purple-300 transition-opacity hover:opacity-90">
                 <img src="capsule/capsule.png"
                     alt="Aperçu de ma capsule d'analyse critique"
-                    class="w-full border border-purple-200 object-cover">
+                    class="block w-full object-cover">
               </a>
               <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
                 Capsule scientifique de cinq minutes réalisée
@@ -326,10 +326,10 @@
               <a href="projet_session/projet.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 block overflow-hidden rounded-md">
+                class="mt-5 block overflow-hidden rounded-md border border-amber-300 transition-opacity hover:opacity-90">
                 <img src="projet_session/projet.png"
                     alt="Aperçu de mon projet de session"
-                    class="w-full border border-amber-200 object-cover">
+                    class="block w-full object-cover">
               </a>
               <p class="mt-5 text-[0.92rem] leading-relaxed text-ink-soft">
                 Projet de session réalisé dans le cadre du
@@ -464,28 +464,21 @@
             </p>
   
             <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a href="cv-sabrina-ouellet.pdf" target="_blank" rel="noopener"
+              <a href="cv/cv.pdf" target="_blank" rel="noopener"
                  class="inline-flex items-center gap-2.5 rounded-sm bg-brand-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-400">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
-                Télécharger mon CV (PDF)
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>
+                Consulter mon CV (PDF)
               </a>
             </div>
           </div>
   
           <!-- ▪ APERÇU DU CV — PDF intégré + image de secours (cv-apercu.jpg) -->
-          <div class="reveal rounded-md bg-white/[0.06] p-6 ring-1 ring-white/12 sm:p-7">
-            <object data="cv-sabrina-ouellet.pdf" type="application/pdf"
-                    class="block h-[420px] w-full overflow-hidden rounded-md bg-white/5 sm:h-[540px]">
-              <div class="grid h-full w-full place-items-center overflow-hidden rounded-md p-4 text-center">
-                <img src="cv-apercu.jpg" alt="Aperçu de mon CV"
-                     class="max-h-full w-full rounded-sm object-contain"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <p style="display:none" class="text-[0.88rem] italic leading-relaxed text-white/40">
-                  [Image d'aperçu de mon CV — ajoute le fichier <code>cv-apercu.jpg</code> à côté de la page.
-                  Elle s'affichera ici pour les navigateurs qui ne peuvent pas afficher le PDF intégré.]
-                </p>
-              </div>
-            </object>
+          <div class="reveal rounded-md bg-white/[0.06] p-6 ring-1 ring-brand-600 sm:p-7">
+            <a href="cv/cv.pdf" target="_blank" rel="noopener"
+              class="block overflow-hidden rounded-md transition-opacity hover:opacity-90">
+              <img src="cv/cv.png" alt="Aperçu de mon CV"
+                  class="block h-auto w-full rounded-sm">
+            </a>
           </div>
         </div>
       </div>
@@ -635,7 +628,7 @@
         <span class="grid h-9 w-9 place-items-center rounded-sm bg-ink font-display text-sm font-semibold text-white">SO</span>
         <div>
           <p class="font-display text-[1rem] font-medium">Sabrina Ouellet</p>
-          <p class="text-[0.85rem] text-ink-mute">Études internationales · Sécurité internationale · Québec</p>
+          <p class="text-[0.85rem] text-ink-mute">Études internationales · Sécurité internationale</p>
         </div>
       </div>
   
