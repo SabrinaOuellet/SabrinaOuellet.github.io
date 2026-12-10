@@ -1,0 +1,25 @@
+
+---
+title: "Titre du projet de session"
+author: "Sabrina Ouellet"
+lang: fr
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+
+# Question de recherche et hypothèse
+
+## Revue de la littérature
+
+## Hypothèse de recherche
+
+# Collecte de données
+
+# Analyse et visualisation des données
+
+# Discussion
+
+# Références
