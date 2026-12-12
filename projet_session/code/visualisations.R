@@ -19,7 +19,7 @@ graphique_publications <- publications_selection %>%
   ggplot(aes(x = Year,
              y = AI.scholarly.publications...Field..All / 1000,
              group = Entity,
-             color = Entity,)) +
+             color = Entity)) +
   geom_line(linewidth = 0.6) +
   geom_text(
   data = publications_selection %>% filter(Year == 2024),
@@ -31,10 +31,6 @@ graphique_publications <- publications_selection %>%
   scale_color_manual(
     values = c("China" = "#E69F00", "United States" = "#0072B2"),
     labels = c("China" = "Chine", "United States" = "États-Unis")) +
-  scale_shape_manual(
-  values = c("China" = 16, "United States" = 15),
-  labels = c("China" = "Chine", "United States" = "États-Unis")
-  ) +
   scale_x_continuous(breaks = seq(2016, 2024, by = 1),
     expand = expansion(mult = c(0.03, 0))) +
   coord_cartesian(clip = "off") +
@@ -47,7 +43,6 @@ graphique_publications <- publications_selection %>%
     subtitle = "Chine et États-Unis, 2016–2024",
     x = "Année",
     y = "Publications (en milliers)",
-    shape = "Pays",
     caption = "Source des données : Our World in Data.\nSource originale : Center for Security and Emerging Technology (2026)."
   ) +
   theme_minimal() +
