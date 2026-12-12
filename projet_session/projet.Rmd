@@ -1,25 +1,92 @@
 
 ---
-title: "Titre du projet de session"
+title: "La position relative des États-Unis et de la Chine dans la course à l’intelligence artificielle (2016-2024)"
 author: "Sabrina Ouellet"
 lang: fr
+bibliography: references.bib
+csl: apa.csl
 output:
   html_document:
     toc: true
     toc_float: true
     number_sections: true
 ---
+```{r, include=FALSE}
+source("projet_session/code/visualisations.R")
+```
 
 # Question de recherche et hypothèse
+## Problématique et hypothèse de recherche
+La compétition technologique entre les États-Unis et la Chine en matière d’intelligence artificielle est aujourd’hui un enjeu bien connu. Les gouvernements de ces deux États cherchent à exercer une domination globale dans ce secteur. La compétition entre ces deux puissances s’inscrit toutefois dans plusieurs dimensions, car « The AI Race is Many Marathons, Not One Sprint » [@ding_ai_2026]. Chaque État se démarque de façon différente dans chacune d’elles. C’est dans ce contexte que se pose la question de recherche suivante : dans quelle mesure la position relative des États-Unis et de la Chine dans la course à l’intelligence artificielle varie-t-elle selon les dimensions économique, scientifique et technologique?
 
-## Revue de la littérature
+La Chine et les États-Unis se distinguent tant par leurs capacités que par leurs approches stratégiques dans le domaine de l’IA [@salis_geopolitics_2026]. Les résultats de certaines études suggèrent que la Chine disposerait d’une avance quant au volume de publications scientifiques [@zhang_when_2026], alors que les États-Unis conserveraient une avance tant en matière d’investissements privés qu’en matière d’intelligence artificielle de pointe [@gondal_ai_2026] et de capacités de calcul [@pilz_trends_2025].
+ 
+L’hypothèse de recherche est donc que la position relative des deux puissances varie selon la dimension considérée. La Chine disposerait d’une avance dans le domaine scientifique, tandis que les États-Unis en détiendraient une dans les domaines économique et technologique.
 
-## Hypothèse de recherche
+## Démarche de recherche et outils numériques mobilisés
+À partir d’un sujet d’intérêt, soit la compétition technologique entre la Chine et les États-Unis dans le domaine de l’intelligence artificielle, j’ai d’abord mobilisé Open Knowledge Maps [@open_knowledge_maps_open_nodate] afin d’obtenir un aperçu des grandes thématiques abordées dans la littérature scientifique et d’orienter la formulation de ma question de recherche. J’ai effectué trois recherches à partir des mots-clés suivants : « AI competition » [@open_knowledge_maps_knowledge_2026-2], « AI competition China United States » [@open_knowledge_maps_knowledge_2026-1] et « "AI race" » [@open_knowledge_maps_knowledge_2026]. Les cartographies obtenues m’ont permis d’identifier plusieurs pistes d’analyse susceptibles d’être approfondies dans le cadre de ce travail. J’ai ainsi pu préciser l’angle sous lequel je souhaitais aborder mon sujet, soit examiner si la position relative des deux puissances peut varier en fonction de la dimension considérée, qu’elle soit économique, scientifique ou technologique. C’est à partir de cette réflexion que j’ai formulé ma question de recherche.
+
+Afin d’effectuer une brève revue de la littérature, j’ai d’abord utilisé la version gratuite de ChatGPT [@openai_chatgpt_nodate] pour traduire ma question de recherche en anglais. J’ai ensuite soumis la traduction obtenue, soit « To what extent does the relative position of the United States and China in the artificial intelligence race vary across the economic, scientific, and technological dimensions? », à Consensus [@consensus_consensus_nodate], en utilisant la fonctionnalité « Literature Review », pour identifier les publications scientifiques susceptibles de m’aider à formuler mon hypothèse de recherche.
+
+À partir de la synthèse générée par Consensus [@consensus_us_2026], j’ai consulté les publications scientifiques sur lesquelles celle-ci s’appuie. J’ai procédé à une sélection des publications scientifiques en fonction de leur pertinence par rapport à ma question de recherche et des trois dimensions retenues pour l’analyse. C’est à partir de ces travaux que j’ai pu formuler mon hypothèse de recherche. Les références bibliographiques de ces publications ont ensuite été importées directement dans Zotero [@digital_scholar_zotero_2026], grâce à l’intégration de cet outil à Consensus. C’est pour faciliter la gestion de mes références bibliographiques que j’ai utilisé Zotero.
 
 # Collecte de données
+## Méthodologie
+Puisque ce travail vise à examiner si la position relative des États-Unis et de la Chine varie effectivement en fonction de la dimension prise en compte, une approche quantitative et comparative fondée sur des données existantes est privilégiée. Pour chacune des dimensions, un indicateur est retenu. Pour la dimension économique, l’indicateur retenu est le montant annuel des investissements privés en intelligence artificielle. L’intérêt de cet indicateur est qu’il donne un aperçu des ressources financières privées mobilisées dans le développement de ce secteur et de sa capacité à attirer des investissements. Pour la dimension scientifique, l’indicateur retenu est le nombre annuel de publications scientifiques en intelligence artificielle. L’intérêt de cet indicateur est qu’il donne un aperçu de l’intensité de l’activité de recherche dans ce secteur. Pour la dimension technologique, l’indicateur retenu est le nombre annuel de modèles d’IA recensés. L’intérêt de cet indicateur est qu’il donne un aperçu des capacités des deux puissances à développer de nouveaux modèles d’intelligence artificielle.
+
+Toutefois, ces indicateurs présentent certaines limites quant aux conclusions qu’il est possible d’en tirer. Dans le cas de l’indicateur économique choisi, sa principale limite est qu’il ne prend pas en compte les investissements publics. Or, un État pourrait avoir un niveau d’investissements privés inférieur à celui de l’autre, mais un niveau d’investissements total supérieur. Dans le cas de l’indicateur scientifique choisi, sa principale limite est qu’il ne renseigne pas nécessairement sur la qualité ou l’influence des publications scientifiques. Or, un nombre plus élevé de publications scientifiques ne signifie pas nécessairement qu’un État exerce une plus grande influence dans le domaine de la recherche. Dans le cas de l’indicateur technologique choisi, sa principale limite est qu’il ne renseigne pas nécessairement sur la performance des modèles développés. Or, un État pourrait développer un plus grand nombre de modèles d’intelligence artificielle que l’autre sans nécessairement développer des modèles plus performants.
+
+Trois principales raisons justifient le recours à des données existantes. Premièrement, des données pertinentes et facilement accessibles sont déjà disponibles pour les trois dimensions étudiées. Ces données permettent de répondre adéquatement à la question de recherche. Deuxièmement, pour chacune des dimensions étudiées, les données relatives aux deux États peuvent être extraites à partir d’un même jeu de données. L’objectif de ce travail étant de comparer les États-Unis et la Chine, avoir des données à partir d’indicateurs communs permet d’en faciliter la comparaison. Troisièmement, les données sont disponibles sur plusieurs années, ce qui permet d’examiner l’évolution de la position relative des deux puissances. La période de 2016 à 2024 a d’ailleurs été retenue pour l’analyse puisque des données sont disponibles sur l’ensemble de cette période pour chacune des trois dimensions étudiées.
+
+## Démarche de collecte et outils numériques mobilisés
+Afin d’obtenir les données pour chacun des trois indicateurs, j’ai d’abord consulté la base de données en libre accès Our World in Data [@our_world_in_data_our_2024]. J’ai effectué une recherche à partir des mots-clés suivant « Artificial Intelligence ». Dans la section « Data » des résultats obtenus, j’ai consulté les jeux de données dont les titres laissaient entrevoir un lien avec l’un des trois indicateurs retenus. J’ai ensuite vérifié la nature des données, les pays couverts et la période pour laquelle les données étaient disponibles. J’ai pu retenir deux jeux de données à l’issue de cette recherche, soit *External funding for privately held AI companies raising above $1.5 million* [@quid_external_2026] pour la dimension économique et *Annual scholarly publications on artificial intelligence* [@center_for_security_and_emerging_technology_annual_2026] pour la dimension scientifique. J’ai ensuite téléchargé ces deux jeux de données au format CSV afin de pouvoir les analyser à l’aide de R.
+
+N’ayant pas trouvé de jeu de données suffisamment complet pour l’indicateur de la dimension technologique sur Our World in Data, j’ai ensuite consulté la base de données en libre accès Epoch AI [@epoch_ai_epoch_nodate]. Dans le menu « Our work », j’ai sélectionné sous « DATA EXPLORERS », « AI models ». J’ai pu retenir le jeu de données *All AI Models* [@epoch_ai_ai_2026] à l’issue de cette recherche que j’ai également format CSV.
 
 # Analyse et visualisation des données
+## Présentation et analyse des résultats
+Pour répondre à la question de recherche, les données collectées pour chacun des indicateurs ont été analysées et représentées graphiquement pour faciliter les comparaisons entre les États-Unis et la Chine.
+
+```{r, echo=FALSE}
+graphique_investissements
+```
+
+Comme l’illustre le graphique ci-dessus, sur le plan économique, les États-Unis ont conservé une avance sur la Chine pour la période étudiée. Si l’écart entre les deux a d’abord été relativement stable de 2016 à 2018, il a par la suite progressivement augmenté avant de se creuser davantage. À l’exception de l’année 2022, les investissements privés annuels en intelligence artificielle sont marqués par une tendance à la hausse aux États-Unis. Bien que moins importantes qu’aux États-Unis, une tendance à la hausse peut être observée en Chine de 2016 à 2021. C’est ensuite une tendance à la baisse qui va être observée jusqu’en 2024. En 2024, le montant des investissements privés aux États-Unis représentait près de douze fois celui de la Chine. Les résultats obtenus pour la dimension économique vont donc dans le sens de l’hypothèse de recherche.
+
+```{r, echo=FALSE}
+graphique_publications
+```
+
+Comme l’illustre le graphique ci-dessus, sur le plan scientifique, le nombre de publications était relativement similaire dans les deux États en 2016, quoique les États-Unis aient un volume légèrement au-dessus de celui de la Chine. Toutefois, la Chine a progressivement pris une avance considérable sur les États-Unis et l’écart s’est creusé entre les deux. La croissance dans le nombre annuel de publications a augmenté de façon régulière en Chine, alors qu’aux États-Unis cette croissance, moins marquée, a été suivie d’une baisse en 2022, puis d’une légère remontée en 2023 jusqu’à l’atteinte d’un certain plateau. En 2024, le nombre de publications scientifiques en intelligence artificielle en Chine représentait plus du double de celui des États-Unis. Les résultats obtenus pour la dimension scientifique vont donc dans le sens de l’hypothèse de recherche.
+
+```{r, echo=FALSE}
+graphique_modeles_ia
+```
+
+Comme l’illustre le graphique ci-dessus, sur le plan technologique, les États-Unis conservent une avance sur la Chine tout au long de la période étudiée. Malgré certaines fluctuations, de 2016 à 2022, la tendance générale est une hausse du nombre annuel de modèles d’intelligence artificielle recensés, et ce, pour les deux États. À partir de 2022, les deux États connaissent une importante croissance du nombre de modèles, mais celle de la Chine, légèrement plus importante, a rétréci l’écart entre les deux, qui n’est plus que d’environ 50 modèles en 2024. Les résultats obtenus pour la dimension technologique vont dans le sens de l’hypothèse de recherche. Toutefois, ils témoignent aussi d’un rattrapage de la Chine sur le plan technologique, qui se traduit par une réduction de l’avance des États-Unis.
+
+Au regard de ces observations, la position relative des États-Unis et de la Chine dans la course à l’intelligence artificielle semble effectivement varier selon la dimension étudiée. Si les États-Unis se démarquent par une avance dans les dimensions économique et technologique, la Chine se démarque, quant à elle, par une avance dans la dimension scientifique et par la réduction de l’écart avec les États-Unis dans la dimension technologique.
+
+## Démarche d’analyse et de visualisation des données
+Pour analyser et visualiser les données collectées, j’ai choisi de travailler avec le langage de programmation R [@r_core_team_r_2026] dans l’environnement de développement Positron [@posit_software_pbc_positron_2026]. Pour la réalisation de mes trois graphiques, j’ai utilisé le package ggplot2. J’ai privilégié ces outils puisque j’avais déjà eu l’occasion de les utiliser lors des formations suivies sur DataCamp dans le cadre du cours.
+
+J’ai importé dans R les trois fichiers CSV téléchargés lors de l’étape de collecte des données avec la fonction read.csv(). J’ai ensuite sélectionné les données relatives aux États-Unis et à la Chine pour la période allant de 2016 à 2024 à l’aide du package dplyr. Le traitement du jeu de données relatif aux modèles d’intelligence artificielle a nécessité quelques opérations supplémentaires pour lesquelles j’ai utilisé les packages dplyr et tidyr afin d’obtenir le nombre annuel de modèles publiés pour chacun des deux États. De plus, les modèles associés à plusieurs pays ont été comptabilisés pour chacun des pays concernés. Afin de faciliter la lecture des graphiques, j’ai converti les données relatives aux investissements privés en milliards de dollars et celles relatives aux publications scientifiques en milliers.
+
+Puisque je souhaitais comparer l’évolution de chacun des trois indicateurs pour les deux États au cours d’une même période, j’ai privilégié les graphiques linéaires. Pour élaborer le code nécessaire à leur réalisation, je me suis appuyée sur le modèle présenté dans la page *Multi groups line chart with ggplot2* [@holtz_multi_nodate] du site The R Graph Gallery.
+
+J’ai ensuite adapté ce modèle à mes besoins en privilégiant une présentation uniforme des trois graphiques afin de faciliter leur comparaison. J’ai utilisé les mêmes couleurs pour représenter les deux États, en prenant soin de choisir des couleurs adaptées au rendu en noir et blanc. Pour améliorer la lisibilité des graphiques, j’ai également choisi d’identifier les États directement à l’extrémité des courbes plutôt que d’utiliser une légende. Enfin, j’ai indiqué les sources des données sous chacun des graphiques.
+
+J’ai utilisé ChatGPT [@openai_chatgpt_nodate] à différentes étapes de l’élaboration du code pour vérifier certaines lignes de code, obtenir de l’aide lorsque je rencontrais des difficultés et apporter certaines modifications aux graphiques afin d’obtenir le rendu souhaité. J’y ai également eu recours pour m’aider à mettre en forme mon document R Markdown, à y intégrer les graphiques et à générer la bibliographie.
 
 # Discussion
+Les choix des outils numériques mobilisés dans le cadre de ce travail peuvent être justifiés par les six critères d’évaluation abordés dans le cours. D’abord, en ce qui concerne le critère d’accessibilité, la majorité des outils utilisés pour ce travail sont gratuits et plusieurs sont open source. Consensus est accessible grâce aux ressources offertes par la bibliothèque de l’Université Laval et, pour ChatGPT, c’est la version gratuite qui a été utilisée.
+
+La popularité des outils et l’existence d’une communauté d’utilisateurs n’ont pas directement guidé mes choix. Toutefois, j’ai pu bénéficier des ressources produites par la communauté de R, notamment celles du site The R Graph Gallery.
+
+Dans le choix de mes outils, j’ai accordé une importance particulière à leur compatibilité afin de faciliter les différentes étapes de réalisation de mon projet. C’est d’ailleurs une des principales raisons pour lesquelles j’ai choisi de télécharger les jeux de données au format CSV qui peuvent facilement être utilisés avec R, et d’utiliser Zotero, qui permet d’exporter facilement les références bibliographiques au format BibTeX pour ensuite les intégrer au fichier R Markdown.
+
+Les critères de transparence, de réplicabilité et de flexibilité ont surtout influencé mes choix d’outils pour l’analyse et la visualisation des données. En utilisant R, j’ai pu garder une trace du code utilisé et personnaliser mes graphiques selon mes préférences.
 
 # Références
+::: {#refs}
+:::
